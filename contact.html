@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contacto - Reinforcement Learning</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <script>
+    function validateForm() {
+      const name = document.forms["contactForm"]["name"].value.trim();
+      const email = document.forms["contactForm"]["email"].value.trim();
+      const subject = document.forms["contactForm"]["subject"].value.trim();
+      const message = document.forms["contactForm"]["message"].value.trim();
+
+      if (name.length < 2) { alert("Nombre muy corto."); return false; }
+      if (!/^\S+@\S+\.\S+$/.test(email)) { alert("Correo inválido."); return false; }
+      if (subject.length < 3) { alert("Asunto muy corto."); return false; }
+      if (message.length < 10) { alert("Mensaje muy corto (min 10 caracteres)."); return false; }
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="../img/logo.png" alt="Logo RL" class="logo"/>
+        <h1>Reinforcement Learning</h1>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="about.html">Acerca de</a>
+        <a href="contact.html" class="active">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="contact-wrap">
+      <article>
+        <h2>Contáctanos</h2>
+        <form name="contactForm" action="../save_contact.php" method="post" onsubmit="return validateForm();">
+          <label for="name">Nombre *</label>
+          <input type="text" id="name" name="name" required />
+
+          <label for="email">Correo *</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="subject">Asunto *</label>
+          <input type="text" id="subject" name="subject" required />
+
+          <label for="message">Mensaje *</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+
+          <button type="submit">Enviar</button>
+        </form>
+      </article>
+
+      <aside>
+        <h4>Ubicación</h4>
+        <p>Facultad de Ingeniería - Universidad Tecnológica de Panamá</p>
+        <iframe src="https://www.google.com/maps" width="260" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Reinforcement Learning - Proyecto universitario.</p>
+    </div>
+  </footer>
+</body>
+</html>
